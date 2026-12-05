@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лэпбук материалдары</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Fira+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: қамқор, балаға түсінікті, бірақ қазылар алдында ұқыпты
+   IDEA: баспаханаға жіберетін A4 парақтар жинағы — қиып, жапсыратын бөліктер
+   PICTURE: тау-жартас арасына жасырынған барыс, іздер, сұлба карта
+   COLOUR and TYPE: тау көгі #1d3d7a, алтын #d99a1c, қаракат жасылы #2f7a3b; Montserrat + Fira Sans
+   LAYOUT: экранда парақтар бірінен соң бірі, басылғанда әрқайсысы бір A4 */
+:root{color-scheme:light;--blue:#1d3d7a;--gold:#d99a1c;--green:#2f7a3b;--ink:#17202e;--line:#9aa6b8;--bg:#e9eef5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Fira Sans","DejaVu Sans",sans-serif}
+h1,h2,h3{font-family:Montserrat,"Fira Sans",sans-serif;line-height:1.1;margin:0 0 8px;color:var(--blue)}
+h1{font-size:30px}h2{font-size:24px}h3{font-size:17px}
+p{margin:0 0 8px}
+.page{background:#fff;width:min(210mm,100%);min-height:297mm;margin:16px auto;padding:14mm 13mm;box-shadow:0 2px 14px #0002;position:relative;overflow:hidden}
+.tag{display:inline-block;background:var(--gold);color:#fff;font:600 12px Montserrat,sans-serif;padding:3px 10px;border-radius:20px;margin-bottom:8px}
+.cut{border:1.5px dashed var(--line);border-radius:8px;padding:10px;position:relative}
+.cut::before{content:"✂";position:absolute;top:-11px;left:10px;background:#fff;color:var(--line);font-size:14px;padding:0 3px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.rule{background:#f2f5fa;border-left:4px solid var(--blue);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.note{font-size:13px;color:#55627a}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none;width:210mm;height:297mm;page-break-after:always}.noprint{display:none}}
+@page{size:A4;margin:0}
+@media(max-width:600px){.page{padding:18px 14px;min-height:0}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:24px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 0. Нұсқау (басылмайды) -->
+<div class="page noprint" style="min-height:0">
+<h1>Лэпбукке арналған материалдар</h1>
+<p>Бұл жерде ереже талап ететін <b>паспорт</b>, 4 ойын, Алтынемел картасы, Қызыл кітап конверті, қазыларға сыйлық бетбелгі, <b>қорғау сөзі</b> және <b>өтініш</b> бар. Әр бет — бір A4 парақ. Түрлі түсті принтерге басып, үзік сызықпен (✂) қиыңыз.</p>
+<p class="note">Деректер Алтынемел паркінің ресми хабарламаларынан және WWF, Snow Leopard Trust мәліметтерінен тексерілді.</p>
+</div>
+
+<!-- 1. ПАСПОРТ -->
+<section class="page">
+<style>
+.pass{border:3px double var(--blue);border-radius:12px;padding:12px 16px;min-height:calc(297mm - 28mm)}
+.pass h1{text-align:center;font-size:26px;margin-top:4px}
+.pass .sub{text-align:center;color:var(--gold);font:800 14px Montserrat,sans-serif;margin-bottom:10px}
+.pass table{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:8px}
+.pass td{border:1px solid #c9d2e0;padding:5px 8px;vertical-align:top}
+.pass td:first-child{width:34%;font-weight:600;background:#f2f5fa}
+.pass ol{margin:4px 0 0;padding-left:20px;font-size:13.2px}
+.pass li{margin-bottom:4px}
+</style>
+<div class="pass">
+<div style="text-align:center"><span class="tag">ЛЭПБУК ПАСПОРТЫ</span></div>
+<h1>«Алтынемелдің асыл қазынасы: қар барысы мен қаракат»</h1>
+<div class="sub">«Алтын Емел мемлекеттік ұлттық табиғи паркінің флорасы мен фаунасы»</div>
+<table>
+<tr><td>Лэпбуктің атауы</td><td>«Алтынемелдің асыл қазынасы: қар барысы мен қаракат»</td></tr>
+<tr><td>Автор</td><td>Нұрлыбек Абзал, 5 «Ә» сынып оқушысы</td></tr>
+<tr><td>Жетекші</td><td>Утаганова Фатима Холдибаевна</td></tr>
+<tr><td>Білім беру ұйымы</td><td>Алматы қаласы, №152 мектеп-гимназиясы</td></tr>
+<tr><td>Санат</td><td>2–5 сынып оқушылары</td></tr>
+<tr><td>Мақсаты</td><td>Алтынемел паркінде мекендейтін қар барысы мен өсетін қаракат туралы білімді ойын арқылы көрсету, табиғатты қорғауға шақыру</td></tr>
+</table>
+<h3>Лэпбуктің мазмұны: бөлімдер, ойындар мен ережелер</h3>
+<ol>
+<li><b>«Алтынемел — алтын ер» картасы.</b> Ашылатын сұлба картада барыс пен қаракат кездесетін жерлер белгіленген.</li>
+<li><b>«Сыртқы белгілері» (терезелер).</b> Терезені ашып, барыстың денесі, құйрығы, табаны, жүні туралы оқимыз.</li>
+<li><b>«Қар барысы жайлы қызықты деректер» кітапшасы.</b> 2500–5000 м биіктікте тіршілік ететін аңның ерекшеліктері.</li>
+<li><b>Ойын «Барысты тап!».</b> <i>Ережесі:</i> жартас суретінен жасырынған барысты 10 секундта табу. Жауабы қақпақтың астында.</li>
+<li><b>Ойын «Кімнің ізі?».</b> <i>Ережесі:</i> 4 ізді 4 жануармен сәйкестендіру. Жауабы карточканың артында.</li>
+<li><b>Ойын «Қоректік тізбекті құра».</b> <i>Ережесі:</i> карточкаларды «кім кімді жейді» ретімен тізу.</li>
+<li><b>«Барыс құйрығы» таспасы.</b> <i>Ережесі:</i> қалтадан 1 метрлік таспаны суырып, құйрықтың ұзындығын денемен салыстыру.</li>
+<li><b>«Қаракат» бөлімі.</b> Нағыз қаракат бұтағы (муляж), өсімдіктің сипаттамасы мен пайдасы.</li>
+<li><b>«Қызыл кітап» конверті.</b> Алтынемелдің сирек 6 жануары. <i>Ережесі:</i> карточканы алып, жануардың атын айту.</li>
+<li><b>Викторина «Біліп ал!» (сұрақ қалтасы).</b> <i>Ережесі:</i> сұрақты оқып, жауабын беру; дұрыс жауап карточканың артында.</li>
+<li><b>«Алтынемел қорғаушысы» бетбелгісі</b> — қорғау соңында қазыларға сыйлық.</li>
+</ol>
+</div>
+</section>
+
+<!-- 2. БАРЫСТЫ ТАП -->
+<section class="page">
+<span class="tag">ОЙЫН 1</span>
+<h2>«Барысты тап!»</h2>
+<div class="rule"><b>Ережесі:</b> суретке қараңыз. Жартастардың арасында қар барысы жасырынып жатыр. Оны 10 секундта таба аласыз ба? Барысты «тау елесі» дейді: дақты сұр жүні тастармен бірдей, сондықтан оны көру өте қиын.</div>
+<div class="cut" style="padding:6px"><svg id="hide1" viewBox="0 0 600 380" style="width:100%;max-height:100mm;display:block;border-radius:6px"></svg></div>
+<p class="note" style="margin-top:6px">Үстіңгі суретті қақпақтың үстіне, астыңғысын қақпақтың астына жапсырыңыз.</p>
+<div class="cut" style="padding:6px;margin-top:10px"><svg id="hide2" viewBox="0 0 600 380" style="width:100%;max-height:100mm;display:block;border-radius:6px"></svg>
+<p style="text-align:center;font-weight:600;margin:6px 0 0;color:var(--blue)">Жауабы: барыс қызыл шеңбердің ішінде! Құйрығы жартасқа оралған.</p></div>
+</section>
+
+<!-- 3. КІМНІҢ ІЗІ -->
+<section class="page">
+<style>
+.track{text-align:center}.track svg{width:100%;height:120px}
+.track b{display:block;font-size:22px;color:var(--gold)}
+.name{text-align:center;font:800 18px Montserrat,sans-serif;color:var(--blue);padding:18px 6px}
+.name small{display:block;font:400 12.5px "Fira Sans",sans-serif;color:#55627a;margin-top:4px}
+</style>
+<span class="tag">ОЙЫН 2</span>
+<h2>«Кімнің ізі?»</h2>
+<div class="rule"><b>Ережесі:</b> төрт ізді төрт жануармен сәйкестендіріңіз. Іздер — нөмірлермен, жануарлар — аттарымен. Дұрыс жауап: 1 — барыс, 2 — қасқыр, 3 — тауешкі, 4 — құлан.</div>
+<div class="grid2">
+<div class="cut track"><b>1</b><svg viewBox="0 0 120 120"><g fill="#3b4a5f"><ellipse cx="60" cy="80" rx="26" ry="22"/><ellipse cx="30" cy="48" rx="10" ry="13"/><ellipse cx="50" cy="32" rx="10" ry="13"/><ellipse cx="72" cy="32" rx="10" ry="13"/><ellipse cx="91" cy="48" rx="10" ry="13"/></g></svg><p class="note">Дөңгелек, тырнақ ізі жоқ</p></div>
+<div class="cut track"><b>2</b><svg viewBox="0 0 120 120"><g fill="#3b4a5f"><path d="M42 74 Q60 58 78 74 Q86 96 60 100 Q34 96 42 74Z"/><ellipse cx="38" cy="52" rx="8" ry="11"/><ellipse cx="52" cy="34" rx="8" ry="12"/><ellipse cx="68" cy="34" rx="8" ry="12"/><ellipse cx="82" cy="52" rx="8" ry="11"/><path d="M36 38l-2-8 5 7zM51 19l0-9 3 9zM69 19l0-9 3 9zM84 38l2-8 -5 7z"/></g></svg><p class="note">Сопақ, тырнақ іздері бар</p></div>
+<div class="cut track"><b>3</b><svg viewBox="0 0 120 120"><g fill="#3b4a5f"><path d="M56 22 Q38 30 36 70 Q38 98 54 98 Q58 70 56 22Z"/><path d="M64 22 Q82 30 84 70 Q82 98 66 98 Q62 70 64 22Z"/></g></svg><p class="note">Екі айыр тұяқ</p></div>
+<div class="cut track"><b>4</b><svg viewBox="0 0 120 120"><path d="M60 18 Q96 22 96 66 Q94 100 76 100 L72 76 Q60 66 48 76 L44 100 Q26 100 24 66 Q24 22 60 18Z" fill="#3b4a5f"/></svg><p class="note">Тұтас, дөңгелек тұяқ</p></div>
+</div>
+<h3 style="margin-top:12px">Жануар карточкалары</h3>
+<div class="grid2">
+<div class="cut name">Қар барысы<small>Тырнағын жасырып жүреді, сондықтан ізінде тырнақ жоқ</small></div>
+<div class="cut name">Қасқыр<small>Тырнағын жасыра алмайды</small></div>
+<div class="cut name">Сібір тауешкісі<small>Жартастан жартасқа секіреді, тұяғы айыр</small></div>
+<div class="cut name">Құлан<small>Алтынемелдің мақтанышы, тұяғы тұтас</small></div>
+</div>
+</section>
+
+<!-- 4. ҚОРЕКТІК ТІЗБЕК + ҚҰЙРЫҚ -->
+<section class="page">
+<style>
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.ch{text-align:center;padding:12px 6px}.ch svg{width:70px;height:70px}
+.ch b{display:block;font:800 15px Montserrat,sans-serif;color:var(--blue);margin-top:4px}
+.ch span{font-size:12.5px;color:#55627a}
+.ruler{display:flex;height:46px;border:2px solid var(--blue);border-radius:6px;overflow:hidden;margin:8px 0}
+.ruler div{flex:1;border-right:1px solid var(--blue);font:600 11px Montserrat,sans-serif;color:var(--blue);display:flex;align-items:flex-end;justify-content:flex-end;padding:3px}
+.ruler div:nth-child(odd){background:#e8eef8}
+@media(max-width:600px){.chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<span class="tag">ОЙЫН 3</span>
+<h2>«Қоректік тізбекті құра»</h2>
+<div class="rule"><b>Ережесі:</b> карточкаларды араластырып, қазыларға беріңіз: «Кім кімді жейді?» Дұрыс реті: Күн → тау шөптері → тауешкі мен арқар → қар барысы. Бір буын жоғалса, бүкіл тізбек бұзылады — сондықтан табиғатты тұтас қорғаймыз.</div>
+<div class="chain">
+<div class="cut ch"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="15" fill="#f2b51b"/><g stroke="#f2b51b" stroke-width="4" stroke-linecap="round"><path d="M35 6v9M35 55v9M6 35h9M55 35h9M14 14l6 6M50 50l6 6M14 56l6-6M50 20l6-6"/></g></svg><b>Күн</b><span>бәріне қуат береді</span></div>
+<div class="cut ch"><svg viewBox="0 0 70 70"><g stroke="#2f7a3b" stroke-width="4" stroke-linecap="round" fill="none"><path d="M35 64V24M35 46Q20 40 16 22M35 40Q50 34 54 16M26 64Q22 50 12 44M44 64Q48 50 58 44"/></g></svg><b>Тау шөптері</b><span>бетеге, жусан</span></div>
+<div class="cut ch"><svg viewBox="0 0 70 70"><g fill="#8a6a45"><ellipse cx="36" cy="42" rx="20" ry="11"/><rect x="20" y="48" width="4" height="16"/><rect x="46" y="48" width="4" height="16"/><circle cx="56" cy="30" r="7"/></g><path d="M56 24 Q48 4 30 10" stroke="#5b4630" stroke-width="4" fill="none" stroke-linecap="round"/></svg><b>Тауешкі, арқар</b><span>шөп жейді</span></div>
+<div class="cut ch"><svg viewBox="0 0 70 70"><g fill="#b9bfc6"><ellipse cx="32" cy="42" rx="20" ry="10"/><circle cx="55" cy="34" r="9"/><rect x="16" y="46" width="5" height="16"/><rect x="42" y="46" width="5" height="16"/></g><path d="M12 42 Q0 58 18 64" stroke="#b9bfc6" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#3b4a5f"><circle cx="28" cy="40" r="2.5"/><circle cx="36" cy="44" r="2.5"/><circle cx="22" cy="46" r="2"/><circle cx="57" cy="32" r="1.6"/></g></svg><b>Қар барысы</b><span>тізбектің шыңы</span></div>
+</div>
+<p class="note">Нұсқа: карточкаларды жабысқақ (липучка) не магнитпен бекітсеңіз, қазылар өздері жинай алады.</p>
+
+<span class="tag" style="margin-top:12px">БӨЛІМ</span>
+<h2>«Барыс құйрығы» таспасы</h2>
+<div class="rule"><b>Не істейміз:</b> 1 метрлік мата таспа (лента) алып, бір ұшын лэпбуктегі қалтаға жапсырамыз. Қорғау кезінде таспаны суырып: «Барыстың құйрығы 80–100 см, яғни денесімен шамалас! Ол құйрықпен тепе-теңдік сақтайды, ұйықтағанда орамалдай оранады, ал ішінде май қоры жиналады», — деп айтамыз.</div>
+<p style="margin-bottom:2px"><b>Таспаға жапсыратын белгілер</b> (басылған соң сызғышпен тексеріңіз):</p>
+<div class="cut"><div class="ruler"><div>10</div><div>20</div><div>30</div><div>40</div><div>50</div><div>60</div><div>70</div><div>80</div><div>90</div><div>100 см</div></div>
+<div class="grid3" style="margin-top:6px">
+<div style="text-align:center;font:800 15px Montserrat,sans-serif;color:var(--blue)">Құйрығы: 80–100 см</div>
+<div style="text-align:center;font:800 15px Montserrat,sans-serif;color:var(--blue)">Денесі: 90–130 см</div>
+<div style="text-align:center;font:800 15px Montserrat,sans-serif;color:var(--blue)">Салмағы: 30–55 кг</div>
+</div></div>
+</section>
+
+<!-- 5. КАРТА + ҚАРАҚАТ -->
+<section class="page">
+<span class="tag">БӨЛІМ</span>
+<h2>«Алтынемел — алтын ер» картасы</h2>
+<div class="cut" style="padding:6px">
+<svg viewBox="0 0 600 340" style="width:100%;display:block" font-family="Fira Sans, sans-serif">
+<rect width="600" height="340" rx="8" fill="#f4ead2"/>
+<path d="M0 0 H600 V95 Q520 120 450 92 Q380 70 300 100 Q220 128 150 96 Q80 70 0 100Z" fill="#a9b7c8"/>
+<path d="M40 40 l40 -30 40 30 30 -22 40 32 34 -26 46 34 40 -30 44 32 40 -28 38 30 40 -26 40 30" stroke="#55667e" stroke-width="3" fill="none"/>
+<path d="M0 300 Q120 270 240 292 Q330 308 420 280 Q510 252 600 270 V340 H0Z" fill="#7fb3d9"/>
+<ellipse cx="110" cy="300" rx="110" ry="26" fill="#5d9cc9"/>
+<path d="M330 220 q20 -18 40 0 q20 -18 40 0 q-20 14 -40 6 q-20 10 -40 -6z" fill="#e6c37a" stroke="#b88a2e"/>
+<path d="M470 150 h70 v40 h-70z" fill="#e7cfc4" stroke="#b76f5b"/>
+<g font-size="15" fill="#17202e" font-weight="600">
+<text x="300" y="34" text-anchor="middle">Жоңғар Алатауының сілемдері</text>
+<text x="70" y="88">Шолақ</text><text x="230" y="88">Матай</text><text x="350" y="80">Алтынемел жотасы</text>
+<text x="315" y="248">Әнші құм</text>
+<text x="472" y="208">Ақтау таулары</text>
+<text x="250" y="190">Катутау</text>
+<text x="56" y="306" fill="#fff">Қапшағай</text>
+<text x="380" y="300" fill="#fff">Іле өзені</text>
+</g>
+<path d="M240 200 q30 -26 60 0" fill="#c2a07a" stroke="#8a6a45"/>
+<g><circle cx="180" cy="60" r="16" fill="#1d3d7a"/><text x="180" y="66" fill="#fff" font-size="16" text-anchor="middle" font-weight="700">Б</text></g>
+<g><circle cx="540" cy="58" r="16" fill="#1d3d7a"/><text x="540" y="64" fill="#fff" font-size="16" text-anchor="middle" font-weight="700">Б</text></g>
+<g><circle cx="320" cy="122" r="14" fill="#2f7a3b"/><text x="320" y="127" fill="#fff" font-size="14" text-anchor="middle" font-weight="700">Қ</text></g>
+<g><circle cx="140" cy="122" r="14" fill="#2f7a3b"/><text x="140" y="127" fill="#fff" font-size="14" text-anchor="middle" font-weight="700">Қ</text></g>
+<g><circle cx="200" cy="200" r="13" fill="#d99a1c"/><text x="200" y="205" fill="#fff" font-size="13" text-anchor="middle" font-weight="700">Құ</text></g>
+</svg>
+<p class="note" style="margin:6px 4px 0"><b style="color:#1d3d7a">Б</b> — қар барысы (биік тау жоталары) · <b style="color:#2f7a3b">Қ</b> — қаракат (тау шатқалдары, бұлақ бойы) · <b style="color:#d99a1c">Құ</b> — құландар жайылымы. Сұлба карта, масштабсыз.</p>
+</div>
+<div class="grid2" style="margin-top:10px">
+<div class="cut"><h3>Алтынемел туралы</h3><p style="font-size:14px">• Паркі 1996 жылы 10 сәуірде құрылған.<br>• Жетісу облысында, Іле өзенінің аңғарында орналасқан.<br>• Аумағы — 307 мың гектардан астам.<br>• Атауы «алтын ер» деген мағына береді.<br>• Құландар саны 3500-ден асқан — елдегі ең үлкен топ.<br>• Паркте камера-тұзаққа аналық барыс пен екі күшігі түскен.</p></div>
+<div class="cut"><h3 style="color:var(--green)">Қаракат</h3><p style="font-size:14px">• Биіктігі 1–2 метр болатын бұта.<br>• Тау шатқалдарында, өзен-бұлақ бойында өседі.<br>• Жидегі С дәруменіне өте бай.<br>• Жапырағы мен бұтағы хош иісті — шайға қосады.<br>• Жидегімен құстар қоректенеді, бұтасы оларға пана болады.</p></div>
+</div>
+</section>
+
+<!-- 6. ҚЫЗЫЛ КІТАП + ВИКТОРИНА -->
+<section class="page">
+<style>
+.rb{text-align:center;padding:10px 6px;border-color:#c0392b}
+.rb b{display:block;font:800 15px Montserrat,sans-serif;color:#b02a1f}
+.rb span{font-size:12.5px}
+.q{font-size:13.5px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0}
+.q div{padding:8px 10px}.q div+div{border-left:1.5px dashed var(--line);background:#f2f5fa}
+.q b{color:var(--blue)}
+</style>
+<span class="tag" style="background:#b02a1f">КОНВЕРТ</span>
+<h2 style="color:#b02a1f">Алтынемелдің «Қызыл кітабы»</h2>
+<div class="grid3">
+<div class="cut rb"><b>Қар барысы</b><span>тау елесі, ақырмайды</span></div>
+<div class="cut rb"><b>Құлан</b><span>1982 жылы 32 бас әкелінген</span></div>
+<div class="cut rb"><b>Қарақұйрық</b><span>шөл даланың жүйрігі</span></div>
+<div class="cut rb"><b>Арқар</b><span>иірілген үлкен мүйізді</span></div>
+<div class="cut rb"><b>Сабаншы (манул)</b><span>жүні қалың жабайы мысық</span></div>
+<div class="cut rb"><b>Пржевальский жылқысы</b><span>жабайы жылқы, паркке қайта жерсіндірілген</span></div>
+</div>
+
+<span class="tag" style="margin-top:14px">ОЙЫН 4</span>
+<h2>Викторина «Біліп ал!»</h2>
+<p class="note">Әр карточканы ортасынан бүктеңіз: сол жағы — сұрақ, оң жағы — жауап. сұрақ белгісі бар қалтаға салыңыз.</p>
+<div class="grid2">
+<div class="cut q"><div><b>1.</b> Барыстың құйрығы қанша?</div><div>80–100 см, денесімен шамалас</div></div>
+<div class="cut q"><div><b>2.</b> Барыс арыстандай ақыра ала ма?</div><div>Жоқ! Ол ырылдап, пысылдайды</div></div>
+<div class="cut q"><div><b>3.</b> Табаны неге үлкен әрі жүнді?</div><div>Қарға батпау үшін — табиғи шаңғы</div></div>
+<div class="cut q"><div><b>4.</b> Барыс қаншалықты алысқа секіреді?</div><div>Өз денесінен 6 есе ұзын қашықтыққа</div></div>
+<div class="cut q"><div><b>5.</b> Алтынемел паркі қашан құрылды?</div><div>1996 жылы 10 сәуірде</div></div>
+<div class="cut q"><div><b>6.</b> Паркте қанша құлан бар?</div><div>3500-ден астам</div></div>
+<div class="cut q"><div><b>7.</b> Қаракатта қай дәрумен көп?</div><div>С дәрумені</div></div>
+<div class="cut q"><div><b>8.</b> Барыстың жүні неге дақты?</div><div>Тастар арасында көрінбеу үшін</div></div>
+</div>
+</section>
+
+<!-- 7. БЕТБЕЛГІЛЕР -->
+<section class="page">
+<style>
+.bm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.bk{height:200mm;padding:0;overflow:hidden;display:flex;flex-direction:column;border-color:var(--blue)}
+.bk .top{background:var(--blue);color:#fff;text-align:center;padding:14px 6px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.bk .top b{font:800 12.5px Montserrat,sans-serif;line-height:1.2}
+.bk .bot{padding:10px 8px;font-size:12px;text-align:center}
+.bk svg{width:70%;margin:0 auto}
+@media(max-width:600px){.bm{grid-template-columns:repeat(2,minmax(0,1fr))}.bk{height:auto}}
+</style>
+<span class="tag">СЫЙЛЫҚ</span>
+<h2>«Алтынемел қорғаушысы» бетбелгісі</h2>
+<p class="note">Қорғау соңында Абзал әр қазыға біреуден ұсынады: «Сіз де табиғаттың қорғаушысысыз!» Қалың қағазға басыңыз.</p>
+<div class="bm">
+<script>document.write(Array(5).fill(0).map(()=>`<div class="cut bk"><div class="top"><svg viewBox="0 0 70 70"><g fill="#fff"><ellipse cx="35" cy="44" rx="15" ry="13"/><ellipse cx="16" cy="26" rx="6" ry="8"/><ellipse cx="28" cy="16" rx="6" ry="8"/><ellipse cx="42" cy="16" rx="6" ry="8"/><ellipse cx="54" cy="26" rx="6" ry="8"/></g></svg><b>АЛТЫНЕМЕЛ<br>ҚОРҒАУШЫСЫ</b><span style="font-size:12.5px">Қар барысын<br>сақтайық!</span></div><div class="bot">Нұрлыбек Абзал<br>№152 мектеп-гимназия<br>2026</div></div>`).join(''))</script>
+</div>
+</section>
+
+<!-- 8. ҚОРҒАУ СӨЗІ -->
+<section class="page">
+<style>
+.sp{font-size:14.2px}.sp h3{margin:10px 0 3px;display:flex;gap:8px;align-items:baseline}
+.sp h3 small{font:600 12px "Fira Sans",sans-serif;color:var(--gold)}
+.sp p{margin:0 0 4px}
+.do{color:#55627a;font-style:italic}
+</style>
+<span class="tag">АБЗАЛҒА</span>
+<h2>Қорғау сөзі (5 минут)</h2>
+<div class="sp">
+<h3>1. Сәлемдесу <small>0:00–0:40</small></h3>
+<p>— Құрметті қазылар алқасы, сәлеметсіздер ме! Менің атым — Нұрлыбек Абзал, №152 мектеп-гимназияның 5-сынып оқушысымын. Менің лэпбугім «Алтынемелдің асыл қазынасы: қар барысы мен қаракат» деп аталады.</p>
+<h3>2. Алтынемел <small>0:40–1:20</small></h3>
+<p class="do">(картаны ашады)</p>
+<p>— Алтынемел паркі 1996 жылы құрылған. Атауы «алтын ер» дегенді білдіреді. Мұнда Әнші құм, Ақтау таулары бар, ал құландардың саны 3500-ден асады. Биік тау жоталарында қар барысы мекендейді, ал шатқалдардағы бұлақ бойында қаракат өседі.</p>
+<h3>3. Ойын «Барысты тап!» <small>1:20–2:10</small></h3>
+<p>— Барысты «тау елесі» деп атайды. Мына суретте ол жасырынып тұр. Таба аласыздар ма? <span class="do">(10 секунд күтеді, қақпақты ашады)</span> Міне! Дақты жүні тастарға ұқсайды, сондықтан ол аңды аулағанда көрінбейді.</p>
+<h3>4. Сыртқы белгілері мен құйрығы <small>2:10–3:00</small></h3>
+<p class="do">(терезелерді ашып, таспаны суырады)</p>
+<p>— Барыстың құйрығы 1 метрге жуық, денесімен шамалас! Ол құйрығымен тепе-теңдік сақтайды, ұйықтағанда орамалдай оранады. Табаны үлкен әрі жүнді, ол қарға батпайды. Барыс өз денесінен 6 есе алысқа секіреді. Бірақ арыстан сияқты ақыра алмайды!</p>
+<h3>5. Ойын «Кімнің ізі?» <small>3:00–3:40</small></h3>
+<p>— Мына төрт із кімдікі екенін табыңыздаршы. Барыстың ізінде тырнақ жоқ, өйткені ол тырнағын жасырып жүреді.</p>
+<h3>6. Қаракат және қоректік тізбек <small>3:40–4:30</small></h3>
+<p>— Қаракат — 1–2 метр бұта. Жидегінде С дәрумені өте көп. Табиғатта бәрі байланысты: Күн шөпке қуат береді, шөпті тауешкі мен арқар жейді, оларды барыс аулайды. Бір буын жоғалса, тізбек бұзылады.</p>
+<h3>7. Қорытынды <small>4:30–5:00</small></h3>
+<p>— Қар барысы Қызыл кітапқа енген. Алтынемелде камера аналық барыс пен оның екі күшігін түсірген — бұл аңдар сақталып жатыр деген сөз! Табиғатты қорғау — біздің міндетіміз. Сіздерге «Алтынемел қорғаушысы» бетбелгісін сыйлаймын. Назарларыңызға рахмет!</p>
+</div>
+<p class="note" style="margin-top:8px">Кеңес: мәтінді жаттап алу міндетті емес, өз сөзімен айтса, табиғи шығады. Қазылар «білімі» критерийін сұрақпен тексереді, викторинадағы 8 жауапты білсе жеткілікті.</p>
+</section>
+
+<!-- 9. ӨТІНІШ -->
+<section class="page">
+<style>
+.app{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+.app th,.app td{border:1px solid #333;padding:8px;vertical-align:top;text-align:left}
+.app th{background:#f2f5fa}
+.sign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:40px;font-size:14px}
+</style>
+<p style="text-align:right;font-size:14px">Алматы қаласы ШЖҚ «Оқушылар сарайы» МКК<br>экологиялық-биологиялық бөліміне</p>
+<h2 style="text-align:center;margin-top:30px">ӨТІНІШ</h2>
+<p style="text-align:center">«Қазақстанның флорасы мен фаунасы» балалардың қалалық лэпбуктер байқауына қатысуға</p>
+<table class="app stack">
+<thead><tr><th>№</th><th>Қатысушының аты-жөні</th><th>Мектеп, сынып, аудан</th><th>Лэпбуктің тақырыбы</th><th>Жетекшінің аты-жөні, жұмыс орны</th><th>Байланыс телефоны</th></tr></thead>
+<tbody><tr><td>1</td><td>Нұрлыбек Абзал</td><td>№152 мектеп-гимназиясы, 5 «Ә» сынып, ______________ ауданы</td><td>«Алтынемелдің асыл қазынасы: қар барысы мен қаракат»</td><td>Утаганова Фатима Холдибаевна, №152 мектеп-гимназиясы</td><td>_____________</td></tr></tbody>
+</table>
+<div class="sign">
+<div>Мектеп директоры:<br><br>____________ / ________________</div>
+<div style="text-align:right">М.О.<br><br>«___» __________ 2026 ж.</div>
+</div>
+<div class="rule" style="margin-top:40px"><b>Есте сақтаңыз:</b> электронды нұсқасын <b>8 желтоқсанға дейін</b> naturalistalmaty@gmail.com поштасына жіберу керек. Директордың қолы мен мөрі қойылған түпнұсқаны <b>11 желтоқсанда</b> қорғауға (Достық даңғылы, 124) әкелу керек. Анықтама телефоны: 8 747 401 60 50.</div>
+</section>
+
+<script>
+{
+  // Seeded random so both pictures match
+  const mk = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const scene = (answer) => {
+    const r = mk(42);
+    let s = '<rect width="600" height="380" fill="#8f98a3"/>';
+    s += '<path d="M0 0H600V120Q480 60 360 110Q240 150 120 90Q60 70 0 100Z" fill="#c9d3de"/>';
+    const rocks = [];
+    for (let i = 0; i < 26; i++) rocks.push([r()*600, 90 + r()*300, 50 + r()*70, 30 + r()*40, ['#a2a9b1','#b3b9bf','#979ea7','#bcc1c6'][i % 4]]);
+    for (const [x,y,w,h,c] of rocks) s += `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${w.toFixed(0)}" ry="${h.toFixed(0)}" fill="${c}" stroke="#7c848e" stroke-width="2"/>`;
+    // leopard (lying on rock, centre-right)
+    const L = 'fill="#b9bec4"';
+    s += `<g><path d="M300 262 Q250 300 268 330 Q282 346 300 334" stroke="#b9bec4" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <ellipse cx="350" cy="250" rx="62" ry="24" ${L}/><circle cx="414" cy="238" r="19" ${L}/>
+      <path d="M402 222l4-12 8 9zM420 220l6-11 5 12z" ${L}/>
+      <rect x="380" y="258" width="34" height="11" rx="5" ${L}/><rect x="300" y="262" width="34" height="11" rx="5" ${L}/></g>`;
+    // rosettes everywhere, including on leopard
+    for (let i = 0; i < 230; i++) {
+      const x = r()*600, y = 70 + r()*310, rr = 3 + r()*4;
+      s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${rr.toFixed(1)}" fill="none" stroke="#5d6570" stroke-width="2.2"/>`;
+    }
+    for (let i = 0; i < 26; i++) {
+      const a = r()*Math.PI*2, d = r();
+      s += `<circle cx="${(350 + Math.cos(a)*55*d).toFixed(0)}" cy="${(250 + Math.sin(a)*18*d).toFixed(0)}" r="3.6" fill="none" stroke="#5d6570" stroke-width="2.2"/>`;
+    }
+    s += '<circle cx="409" cy="236" r="2" fill="#4a6b55"/>';
+    if (answer) s += '<g fill="none" stroke="#d62d20" stroke-width="2.5" stroke-dasharray="6 4"><ellipse cx="350" cy="250" rx="62" ry="24"/><circle cx="414" cy="238" r="19"/><path d="M300 262 Q250 300 268 330 Q282 346 300 334"/></g>';
+    if (answer) s += '<ellipse cx="350" cy="270" rx="110" ry="80" fill="none" stroke="#d62d20" stroke-width="6"/>';
+    return s;
+  };
+  document.getElementById('hide1').innerHTML = scene(false);
+  document.getElementById('hide2').innerHTML = scene(true);
+}
+</script>
+</body>
+</html>

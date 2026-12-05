@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Алтынемел ойындары</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Fira+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: балалық қуаныш, бірақ ұқыпты — қазылар алдында көрсетілетін ойын
+   IDEA: тау кешіндегі экспедиция планшеті — 4 тапсырма, соңында «қорғаушы» куәлігі
+   PICTURE: жартастар арасында жасырынған барыс, іздер, тізбек карточкалары
+   COLOUR and TYPE: түнгі тау көгі #13294f, қар #f3f6fb, алтын #f0b429; Montserrat + Fira Sans
+   LAYOUT: жоғарыда 4 қойынды мен ұпай, астында бір ойын — телефонда бір баған */
+:root{color-scheme:dark;--bg:#13294f;--card:#1d3a69;--snow:#f3f6fb;--gold:#f0b429;--ok:#3fbf7f;--bad:#ff6b5e;--mute:#b6c3da}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(circle at 70% -10%,#2f5795,var(--bg) 60%) fixed;color:var(--snow);font:16px/1.5 "Fira Sans",sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:Montserrat,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+header h1{font-size:clamp(22px,5vw,32px)}
+header p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.score{background:var(--gold);color:#13294f;font:800 18px Montserrat,sans-serif;padding:8px 16px;border-radius:30px;white-space:nowrap}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:14px}
+nav button{background:var(--card);border-radius:12px;padding:10px 4px;min-height:52px;font:700 13px Montserrat,sans-serif;line-height:1.15}
+nav button.on{background:var(--snow);color:#13294f}
+nav button.done::after{content:" ✓";color:var(--ok)}
+@media(max-width:560px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.panel{display:none;background:var(--card);border-radius:18px;padding:clamp(14px,3vw,24px);box-shadow:0 10px 30px #0004}
+.panel.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.panel h2{font-size:clamp(22px,4.5vw,30px);margin-bottom:6px}
+.hint{color:var(--mute);margin:0 0 12px}
+.msg{min-height:30px;font:700 17px Montserrat,sans-serif;margin-top:10px;text-align:center}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.big{background:var(--gold);color:#13294f;font:800 16px Montserrat,sans-serif;border-radius:30px;padding:12px 22px;min-height:48px}
+.ghost{background:transparent;border:2px solid var(--mute);border-radius:30px;padding:10px 18px;min-height:44px}
+</style>
+<header>
+  <div><h1>Алтынемел экспедициясы</h1><p>Қар барысы мен қаракат әлеміне саяхат · Нұрлыбек Абзал, 5-сынып</p></div>
+  <div class="score" id="score">0 ұпай</div>
+</header>
+<nav id="nav">
+  <button data-t="g1" class="on">Барысты тап</button>
+  <button data-t="g2">Кімнің ізі?</button>
+  <button data-t="g3">Тізбек</button>
+  <button data-t="g4">Викторина</button>
+  <button data-t="fin">Куәлік</button>
+</nav>
+
+<style>
+.scene{position:relative;border-radius:14px;overflow:hidden;touch-action:manipulation}
+.scene svg{display:block;width:100%;height:auto}
+.timer{position:absolute;top:10px;right:10px;background:#000a;padding:4px 12px;border-radius:20px;font:800 18px Montserrat,sans-serif}
+#lp{cursor:pointer}
+.found #lp-out{opacity:1}
+#lp-out{opacity:0;transition:opacity .4s}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+</style>
+<section class="panel on" id="g1">
+  <h2>Барысты тап!</h2>
+  <p class="hint">Барысты «тау елесі» дейді. Жартастардың арасында жасырынған барысты 15 секундта тауып, оны басыңыз.</p>
+  <div class="scene" id="scene"><svg id="hide" viewBox="0 0 600 380"></svg><div class="timer" id="tm">15</div></div>
+  <div class="msg" id="m1"></div>
+  <div class="row"><button class="big" id="start1">Бастау</button></div>
+</section>
+
+<style>
+.match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.col{display:grid;gap:10px}
+.col h3{margin:0;font:700 14px Montserrat,sans-serif;color:var(--mute)}
+.tile{background:#25467d;border-radius:14px;padding:8px;min-height:84px;display:flex;align-items:center;gap:10px;border:3px solid transparent;text-align:left;transition:transform .15s}
+.tile svg{width:62px;height:62px;flex:none}
+.tile.sel{border-color:var(--gold);transform:scale(1.03)}
+.tile.ok{border-color:var(--ok);background:#1f5a4a;cursor:default}
+.tile.no{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tile b{font:800 16px Montserrat,sans-serif;display:block}
+.tile small{color:var(--mute);font-size:13px}
+</style>
+<section class="panel" id="g2">
+  <h2>Кімнің ізі?</h2>
+  <p class="hint">Алдымен ізді, сосын оның иесін басыңыз. Барлық төрт жұпты табыңыз.</p>
+  <div class="match"><div class="col" id="tracks"><h3>Іздер</h3></div><div class="col" id="animals"><h3>Жануарлар</h3></div></div>
+  <div class="msg" id="m2"></div>
+</section>
+
+<style>
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.slot{border:2px dashed var(--mute);border-radius:14px;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;position:relative}
+.slot span.n{position:absolute;top:4px;left:8px;color:var(--mute);font:700 13px Montserrat}
+.slot.fill{border-style:solid;border-color:var(--ok);background:#1f5a4a}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cc{background:var(--snow);color:#13294f;border-radius:14px;padding:8px 4px;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.cc svg,.slot svg{width:56px;height:56px}
+.cc b,.slot b{font:800 13.5px Montserrat,sans-serif;line-height:1.15}
+.cc.used{visibility:hidden}
+.cc.no{animation:shake .35s;background:#ffd6d2}
+@media(max-width:560px){.slots,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="panel" id="g3">
+  <h2>Қоректік тізбекті құра</h2>
+  <p class="hint">Кім кімді жейді? Карточкаларды тізбектің басынан бастап ретімен басыңыз.</p>
+  <div class="slots" id="slots"></div>
+  <div class="cards" id="cards"></div>
+  <div class="msg" id="m3"></div>
+  <div class="row"><button class="ghost" id="re3">Қайта бастау</button></div>
+</section>
+
+<style>
+.qbar{height:8px;background:#0003;border-radius:8px;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.qt{font:800 clamp(19px,4vw,24px) Montserrat,sans-serif;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{background:#25467d;border-radius:14px;padding:14px 16px;min-height:54px;text-align:left;font-size:17px;border:3px solid transparent}
+.opt.ok{border-color:var(--ok);background:#1f5a4a}
+.opt.bad{border-color:var(--bad);background:#5c2a35}
+.why{color:var(--mute);margin-top:10px;min-height:24px}
+</style>
+<section class="panel" id="g4">
+  <h2>Викторина «Біліп ал!»</h2>
+  <div class="qbar"><i id="qbar" style="width:0"></i></div>
+  <div id="quiz"></div>
+</section>
+
+<style>
+.cert{background:var(--snow);color:#13294f;border-radius:16px;padding:clamp(18px,4vw,32px);text-align:center;border:6px double var(--gold)}
+.cert h2{font-size:clamp(26px,6vw,40px);color:#13294f}
+.cert svg{width:90px;height:90px}
+.cert input{font:600 18px "Fira Sans",sans-serif;text-align:center;border:0;border-bottom:2px solid #13294f;background:transparent;color:#13294f;padding:6px;width:min(320px,100%);margin:8px 0}
+.cert .pts{font:800 22px Montserrat,sans-serif;color:#b07a0a}
+</style>
+<section class="panel" id="fin">
+  <div class="cert">
+    <svg viewBox="0 0 70 70"><g fill="#13294f"><ellipse cx="35" cy="44" rx="15" ry="13"/><ellipse cx="16" cy="26" rx="6" ry="8"/><ellipse cx="28" cy="16" rx="6" ry="8"/><ellipse cx="42" cy="16" rx="6" ry="8"/><ellipse cx="54" cy="26" rx="6" ry="8"/></g></svg>
+    <h2>Алтынемел қорғаушысы</h2>
+    <p>Осы куәлік иесі</p>
+    <input id="nm" aria-label="Есіміңіз" placeholder="есіміңізді жазыңыз">
+    <p>Алтынемел экспедициясының тапсырмаларын орындады</p>
+    <p class="pts" id="pts">0 / 100 ұпай</p>
+    <p style="margin:0">Қар барысын сақтайық! Табиғатты қорғау — біздің міндетіміз.</p>
+  </div>
+  <div class="row"><button class="ghost" id="reset">Барлығын басынан бастау</button></div>
+  <p class="hint" style="text-align:center;margin-top:12px">Ұпай: «Барысты тап» — 25, «Кімнің ізі?» — 20, «Тізбек» — 15, викторина — әр сұраққа 5 ұпай (40).</p>
+</section>
+
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const pts = {g1:0,g2:0,g3:0,g4:0};
+const done = new Set();
+const upd = () => {
+  const t = Object.values(pts).reduce((a,b)=>a+b,0);
+  $('score').textContent = t + ' ұпай';
+  $('pts').textContent = t + ' / 100 ұпай';
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('done', done.has(b.dataset.t)));
+};
+const show = t => {
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === t));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+};
+$('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.t); });
+
+/* ---------- 1. Барысты тап ---------- */
+const mk = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const drawScene = () => {
+  const r = mk(42);
+  let s = '<rect width="600" height="380" fill="#8f98a3"/><path d="M0 0H600V120Q480 60 360 110Q240 150 120 90Q60 70 0 100Z" fill="#c9d3de"/>';
+  const cols = ['#a2a9b1','#b3b9bf','#979ea7','#bcc1c6'];
+  for (let i = 0; i < 26; i++) s += `<ellipse cx="${(r()*600)|0}" cy="${(90+r()*300)|0}" rx="${(50+r()*70)|0}" ry="${(30+r()*40)|0}" fill="${cols[i%4]}" stroke="#7c848e" stroke-width="2"/>`;
+  let spots = '';
+  for (let i = 0; i < 230; i++) spots += `<circle cx="${(r()*600)|0}" cy="${(70+r()*310)|0}" r="${(3+r()*4).toFixed(1)}" fill="none" stroke="#5d6570" stroke-width="2.2"/>`;
+  let ls = '';
+  for (let i = 0; i < 26; i++) { const a = r()*6.283, d = r(); ls += `<circle cx="${(350+Math.cos(a)*55*d)|0}" cy="${(250+Math.sin(a)*18*d)|0}" r="3.6" fill="none" stroke="#5d6570" stroke-width="2.2"/>`; }
+  const L = 'fill="#b9bec4"';
+  s += spots;
+  s += `<g id="lp"><path d="M300 262 Q250 300 268 330 Q282 346 300 334" stroke="#b9bec4" stroke-width="16" fill="none" stroke-linecap="round"/><ellipse cx="350" cy="250" rx="62" ry="24" ${L}/><circle cx="414" cy="238" r="19" ${L}/><path d="M402 222l4-12 8 9zM420 220l6-11 5 12z" ${L}/><rect x="380" y="258" width="34" height="11" rx="5" ${L}/><rect x="300" y="262" width="34" height="11" rx="5" ${L}/>${ls}<circle cx="409" cy="236" r="2" fill="#4a6b55"/><ellipse cx="350" cy="270" rx="120" ry="85" fill="transparent"/></g>`;
+  s += '<ellipse id="lp-out" cx="350" cy="270" rx="110" ry="80" fill="none" stroke="#ff3b2f" stroke-width="7" pointer-events="none"/>';
+  $('hide').innerHTML = s;
+};
+drawScene();
+let t1 = null, left = 15, play1 = false;
+const end1 = (won) => {
+  clearInterval(t1); play1 = false; $('scene').classList.add('found');
+  const m = $('m1');
+  if (won) { pts.g1 = 25; done.add('g1'); m.className = 'msg ok'; m.textContent = `Таптыңыз! ${Math.max(1,15-left)} секундта. Барыстың дақты жүні тастармен бірдей.`; }
+  else { m.className = 'msg bad'; m.textContent = 'Уақыт бітті! Міне, барыс — қызыл шеңбердің ішінде.'; }
+  $('start1').textContent = 'Қайта ойнау'; upd();
+};
+$('start1').addEventListener('click', () => {
+  $('scene').classList.remove('found'); $('m1').textContent = ''; left = 15; $('tm').textContent = left; play1 = true;
+  clearInterval(t1);
+  t1 = setInterval(() => { left--; $('tm').textContent = left; if (left <= 0) end1(false); }, 1000);
+});
+$('hide').addEventListener('click', e => {
+  if (!play1) { $('m1').className = 'msg'; $('m1').textContent = 'Алдымен «Бастау» батырмасын басыңыз.'; return; }
+  if (e.target.closest('#lp')) end1(true);
+  else { $('m1').className = 'msg bad'; $('m1').textContent = 'Бұл жай тас. Тағы іздеңіз!'; }
+});
+
+/* ---------- 2. Кімнің ізі ---------- */
+const P = 'fill="#f3f6fb"';
+const tr = [
+  {k:'b', svg:`<g ${P}><ellipse cx="35" cy="47" rx="15" ry="13"/><ellipse cx="17" cy="28" rx="6" ry="8"/><ellipse cx="29" cy="18" rx="6" ry="8"/><ellipse cx="42" cy="18" rx="6" ry="8"/><ellipse cx="54" cy="28" rx="6" ry="8"/></g>`, t:'Дөңгелек, тырнақ ізі жоқ'},
+  {k:'w', svg:`<g ${P}><path d="M24 43Q35 33 46 43Q51 57 35 59Q19 57 24 43Z"/><ellipse cx="22" cy="30" rx="5" ry="7"/><ellipse cx="30" cy="20" rx="5" ry="7"/><ellipse cx="40" cy="20" rx="5" ry="7"/><ellipse cx="48" cy="30" rx="5" ry="7"/><path d="M21 22l-1-6 3 5zM30 12l0-6 2 6zM40 12l0-6 2 6zM49 22l1-6-3 5z"/></g>`, t:'Сопақ, тырнақтары бар'},
+  {k:'e', svg:`<g ${P}><path d="M33 12Q22 17 21 41Q22 58 32 58Q34 41 33 12Z"/><path d="M37 12Q48 17 49 41Q48 58 38 58Q36 41 37 12Z"/></g>`, t:'Екі айыр тұяқ'},
+  {k:'k', svg:`<path d="M35 10Q56 13 56 39Q55 59 45 59L42 45Q35 39 28 45L25 59Q15 59 14 39Q14 13 35 10Z" ${P}/>`, t:'Тұтас, дөңгелек тұяқ'},
+];
+const an = [
+  {k:'e', n:'Сібір тауешкісі', t:'Жартастан жартасқа секіреді'},
+  {k:'b', n:'Қар барысы', t:'Тырнағын жасырып жүреді'},
+  {k:'k', n:'Құлан', t:'Алтынемелдің мақтанышы'},
+  {k:'w', n:'Қасқыр', t:'Тырнағын жасыра алмайды'},
+];
+$('tracks').insertAdjacentHTML('beforeend', tr.map((x,i)=>`<button class="tile" data-k="${x.k}" data-s="t"><svg viewBox="0 0 70 70">${x.svg}</svg><span><b>Із ${i+1}</b><small>${x.t}</small></span></button>`).join(''));
+$('animals').insertAdjacentHTML('beforeend', an.map(x=>`<button class="tile" data-k="${x.k}" data-s="a"><span><b>${x.n}</b><small>${x.t}</small></span></button>`).join(''));
+let selT = null, pairs = 0, miss2 = 0;
+const why = {b:'Дұрыс! Барыс тырнағын жасырып жүреді, ізі дөңгелек.', w:'Дұрыс! Қасқыр тырнағын жасыра алмайды.', e:'Дұрыс! Тауешкінің тұяғы айыр.', k:'Дұрыс! Құланның тұяғы тұтас.'};
+$('g2').addEventListener('click', e => {
+  const b = e.target.closest('.tile'); if (!b || b.classList.contains('ok')) return;
+  const m = $('m2');
+  if (b.dataset.s === 't') { document.querySelectorAll('#tracks .tile').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); selT = b; m.className='msg'; m.textContent='Енді бұл із кімдікі екенін басыңыз.'; return; }
+  if (!selT) { m.className='msg'; m.textContent='Алдымен сол жақтан ізді таңдаңыз.'; return; }
+  if (selT.dataset.k === b.dataset.k) {
+    selT.classList.remove('sel'); selT.classList.add('ok'); b.classList.add('ok'); m.className='msg ok'; m.textContent = why[b.dataset.k]; selT = null; pairs++;
+    if (pairs === 4) { pts.g2 = Math.max(8, 20 - miss2*3); done.add('g2'); m.textContent = `Барлығы табылды! +${pts.g2} ұпай`; upd(); }
+  } else { miss2++; b.classList.add('no'); setTimeout(()=>b.classList.remove('no'),400); m.className='msg bad'; m.textContent='Жоқ, басқасын байқап көріңіз.'; }
+});
+
+/* ---------- 3. Тізбек ---------- */
+const ch = [
+  {n:'Күн', svg:'<circle cx="35" cy="35" r="14" fill="#f0b429"/><g stroke="#f0b429" stroke-width="4" stroke-linecap="round"><path d="M35 8v8M35 54v8M8 35h8M54 35h8M16 16l6 6M48 48l6 6M16 54l6-6M48 22l6-6"/></g>', w:'Күн өсімдіктерге қуат береді.'},
+  {n:'Тау шөптері', svg:'<g stroke="#2f7a3b" stroke-width="4" stroke-linecap="round" fill="none"><path d="M35 64V24M35 46Q20 40 16 22M35 40Q50 34 54 16M26 64Q22 50 12 44M44 64Q48 50 58 44"/></g>', w:'Бетеге мен жусан Күн сәулесімен өседі.'},
+  {n:'Тауешкі, арқар', svg:'<g fill="#8a6a45"><ellipse cx="36" cy="42" rx="20" ry="11"/><rect x="20" y="48" width="4" height="16"/><rect x="46" y="48" width="4" height="16"/><circle cx="56" cy="30" r="7"/></g><path d="M56 24Q48 4 30 10" stroke="#5b4630" stroke-width="4" fill="none" stroke-linecap="round"/>', w:'Тауешкі мен арқар шөп жейді.'},
+  {n:'Қар барысы', svg:'<g fill="#9aa2ab"><ellipse cx="32" cy="42" rx="20" ry="10"/><circle cx="55" cy="34" r="9"/><rect x="16" y="46" width="5" height="16"/><rect x="42" y="46" width="5" height="16"/></g><path d="M12 42Q0 58 18 64" stroke="#9aa2ab" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#3b4a5f"><circle cx="28" cy="40" r="2.5"/><circle cx="36" cy="44" r="2.5"/><circle cx="22" cy="46" r="2"/></g>', w:'Барыс — тізбектің шыңы!'},
+];
+let step = 0, miss3 = 0;
+const build3 = () => {
+  step = 0; miss3 = 0; $('m3').textContent = '';
+  $('slots').innerHTML = ch.map((_,i)=>`<div class="slot"><span class="n">${i+1}</span>?</div>`).join('');
+  const order = [2,0,3,1];
+  $('cards').innerHTML = order.map(i=>`<button class="cc" data-i="${i}"><svg viewBox="0 0 70 70">${ch[i].svg}</svg><b>${ch[i].n}</b></button>`).join('');
+};
+build3();
+$('cards').addEventListener('click', e => {
+  const b = e.target.closest('.cc'); if (!b || step >= 4) return;
+  const i = +b.dataset.i, m = $('m3');
+  if (i === step) {
+    const s = $('slots').children[step];
+    s.classList.add('fill'); s.innerHTML = `<span class="n">${step+1}</span><svg viewBox="0 0 70 70">${ch[i].svg}</svg><b>${ch[i].n}</b>`;
+    b.classList.add('used'); m.className='msg ok'; m.textContent = ch[i].w; step++;
+    if (step === 4) { pts.g3 = Math.max(5, 15 - miss3*3); done.add('g3'); m.textContent = `Тізбек дайын! Бір буын жоғалса, бәрі бұзылады. +${pts.g3} ұпай`; upd(); }
+  } else { miss3++; b.classList.add('no'); setTimeout(()=>b.classList.remove('no'),400); m.className='msg bad'; m.textContent = 'Ойланыңыз: кім кімнен қуат алады?'; }
+});
+$('re3').addEventListener('click', build3);
+
+/* ---------- 4. Викторина ---------- */
+const Q = [
+  ['Барыстың құйрығы қанша?', ['20–30 см','80–100 см','2–3 метр'], 1, 'Құйрығы денесімен шамалас: тепе-теңдік сақтайды, ұйықтағанда оған оранады.'],
+  ['Барыс арыстан сияқты ақыра ала ма?', ['Иә, қатты ақырады','Жоқ, ол ырылдап, пысылдайды'], 1, 'Барыстың көмейі арыстандікіндей емес, сондықтан ол ақырмайды.'],
+  ['Барыстың табаны неге үлкен әрі жүнді?', ['Қарға батпау үшін','Суда жүзу үшін','Ағашқа өрмелеу үшін'], 0, 'Жүнді кең табаны — табиғи шаңғы.'],
+  ['Барыс өз денесінен неше есе алысқа секіреді?', ['2 есе','6 есе','20 есе'], 1, 'Артқы аяқтары өте күшті.'],
+  ['Алтынемел паркі қай жылы құрылды?', ['1966','1996','2016'], 1, 'Парк 1996 жылы 10 сәуірде құрылған.'],
+  ['Алтынемелде қанша құлан бар?', ['300-ге жуық','3500-ден астам','35 мыңнан астам'], 1, '1982 жылы небәрі 32 құлан әкелінген еді.'],
+  ['Қаракатта қай дәрумен көп?', ['А дәрумені','С дәрумені','D дәрумені'], 1, 'Қаракат — С дәруменінің қоймасы.'],
+  ['Барыстың жүні неге дақты?', ['Әдемі көріну үшін','Тастар арасында көрінбеу үшін','Күннен қорғану үшін'], 1, 'Сондықтан оны «тау елесі» дейді.'],
+];
+let qi = 0, qok = 0, locked = false;
+const rq = () => {
+  $('qbar').style.width = (qi/Q.length*100) + '%';
+  if (qi >= Q.length) {
+    pts.g4 = qok*5; done.add('g4'); upd();
+    $('quiz').innerHTML = `<p class="qt">Нәтиже: ${qok} / ${Q.length}</p><p class="hint">${qok>=6?'Керемет! Сіз нағыз сарапшысыз.':'Жақсы! Лэпбуктен тағы оқып көріңіз.'}</p><div class="row"><button class="big" id="toFin">Куәлікті алу</button><button class="ghost" id="qre">Қайта тапсыру</button></div>`;
+    return;
+  }
+  const [q,o] = Q[qi]; locked = false;
+  $('quiz').innerHTML = `<p class="hint">Сұрақ ${qi+1} / ${Q.length}</p><p class="qt">${q}</p><div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}">${x}</button>`).join('')}</div><p class="why" id="why"></p>`;
+};
+rq();
+$('quiz').addEventListener('click', e => {
+  if (e.target.id === 'toFin') return show('fin');
+  if (e.target.id === 'qre') { qi = 0; qok = 0; pts.g4 = 0; done.delete('g4'); upd(); return rq(); }
+  const b = e.target.closest('.opt'); if (!b || locked) return;
+  locked = true;
+  const [,,a,w] = Q[qi], i = +b.dataset.i, bs = $('quiz').querySelectorAll('.opt');
+  bs[a].classList.add('ok'); if (i !== a) b.classList.add('bad'); else qok++;
+  $('why').textContent = (i === a ? 'Дұрыс! ' : 'Дұрыс жауап жасылмен белгіленді. ') + w;
+  setTimeout(() => { qi++; rq(); }, 1900);
+});
+
+/* ---------- reset ---------- */
+$('reset').addEventListener('click', () => {
+  Object.keys(pts).forEach(k=>pts[k]=0); done.clear();
+  $('scene').classList.remove('found'); $('m1').textContent=''; $('start1').textContent='Бастау'; $('tm').textContent='15'; clearInterval(t1); play1=false;
+  document.querySelectorAll('#g2 .tile').forEach(x=>x.classList.remove('ok','sel')); pairs=0; miss2=0; selT=null; $('m2').textContent='';
+  build3(); qi=0; qok=0; rq(); $('nm').value=''; upd(); show('g1');
+});
+upd();
+}
+</script>
+</body>
+</html>
